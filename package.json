@@ -1,0 +1,13 @@
+{
+  "name": "room-booker",
+  "private": true,
+  "description": "A tiny meeting-room booking web app. Example project for the course \"Agentic Product Development: From Idea to Shipped Feature\".",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node scripts/serve.mjs"
+  }
+}

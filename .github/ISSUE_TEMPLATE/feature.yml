@@ -1,0 +1,41 @@
+name: Feature
+description: Capture an idea and shape it into a feature.
+title: "[Feature] "
+labels:
+  - feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only the first field is needed to capture an idea. Leave the rest empty for now.
+        The other fields are filled in during **Explore** and **Shape**.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea in one sentence
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problem – who has it and what happens today?"
+  - type: textarea
+    id: business-value
+    attributes:
+      label: "Business value – what gets better?"
+  - type: textarea
+    id: urgency
+    attributes:
+      label: "Urgency – why now, what if we wait?"
+  - type: textarea
+    id: in-scope
+    attributes:
+      label: In scope
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: Open questions

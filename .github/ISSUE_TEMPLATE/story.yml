@@ -1,0 +1,39 @@
+name: Story
+description: One small, testable piece of a feature that an AI agent can implement.
+title: "[Story] "
+labels:
+  - story
+body:
+  - type: textarea
+    id: user-story
+    attributes:
+      label: User story
+      placeholder: "As a <role>, I want <goal>, so that <benefit>."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      placeholder: |
+        Given a room has no bookings, when I open the page, then the room shows "No bookings yet".
+        Given I entered a valid booking, when I select "Book room", then the booking appears in that room's card.
+    validations:
+      required: true
+  - type: textarea
+    id: business-rules
+    attributes:
+      label: Business rules and examples
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: Open questions
+  - type: textarea
+    id: ai-refinement-notes
+    attributes:
+      label: AI refinement notes
+      description: "Filled in during the Refine step: what the AI suggested and what the human accepted or rejected."
