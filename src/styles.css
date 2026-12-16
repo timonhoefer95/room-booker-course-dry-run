@@ -89,6 +89,72 @@ main {
   border-radius: var(--radius);
 }
 
+/* Booking form */
+
+.booking-section {
+  margin-bottom: 2rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.booking-section h2 {
+  margin-bottom: 1rem;
+}
+
+#booking-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: end;
+  gap: 0.9rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.form-field label {
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field select,
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.4rem;
+  color: var(--color-text);
+  font: inherit;
+}
+
+button {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #193fae;
+}
+
+.form-message {
+  grid-column: 1 / -1;
+}
+
+.error {
+  color: #a32121;
+}
+
+.success {
+  color: #176b3a;
+}
+
 /* Day and rooms */
 
 .eyebrow {
@@ -133,4 +199,28 @@ h2 {
   padding-top: 0.9rem;
   border-top: 1px solid var(--color-border);
   color: var(--color-muted);
+}
+
+.booking-list {
+  margin-top: 0.9rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.booking-item {
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.booking-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.booking-time-title {
+  font-weight: 600;
+}
+
+.booking-name {
+  color: var(--color-muted);
+  font-size: 0.95rem;
 }

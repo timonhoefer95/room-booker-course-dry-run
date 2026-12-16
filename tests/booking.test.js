@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { toMinutes } from "../src/booking.js";
+import { sortBookings, toMinutes, validateBooking } from "../src/booking.js";
 
 describe("toMinutes turns a time into minutes since midnight", () => {
   it("returns 570 for 09:30", () => {
@@ -19,6 +19,42 @@ describe("toMinutes turns a time into minutes since midnight", () => {
   it("handles full hours such as 08:00 and 18:00", () => {
     assert.equal(toMinutes("08:00"), 480);
     assert.equal(toMinutes("18:00"), 1080);
+  });
+});
+
+describe("validateBooking", () => {
+  const validBooking = {
+    roomId: "atlas",
+    title: "Sprint review",
+    name: "Alex",
+    start: "10:00",
+    end: "11:00",
+  };
+
+  it("accepts a complete booking", () => {
+    assert.equal(validateBooking(validBooking), "");
+  });
+
+  it("returns the applicable required-field and title messages", () => {
+    assert.equal(validateBooking({ ...validBooking, roomId: "" }), "Please choose a room.");
+    assert.equal(validateBooking({ ...validBooking, title: " " }), "Please enter a meeting title (1–60 characters).");
+    assert.equal(validateBooking({ ...validBooking, title: "a".repeat(61) }), "Please enter a meeting title (1–60 characters).");
+    assert.equal(validateBooking({ ...validBooking, name: " " }), "Please enter your name.");
+    assert.equal(validateBooking({ ...validBooking, start: "" }), "Please enter a start and end time.");
+    assert.equal(validateBooking({ ...validBooking, end: "" }), "Please enter a start and end time.");
+  });
+
+  it("requires the end time to be later than the start time", () => {
+    assert.equal(validateBooking({ ...validBooking, end: "10:00" }), "The end time must be after the start time.");
+    assert.equal(validateBooking({ ...validBooking, end: "09:59" }), "The end time must be after the start time.");
+  });
+});
+
+describe("sortBookings", () => {
+  it("orders by start time without changing the original list", () => {
+    const bookings = [{ start: "14:00" }, { start: "09:00" }];
+    assert.deepEqual(sortBookings(bookings), [{ start: "09:00" }, { start: "14:00" }]);
+    assert.deepEqual(bookings, [{ start: "14:00" }, { start: "09:00" }]);
   });
 });
 

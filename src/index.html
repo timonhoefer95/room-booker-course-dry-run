@@ -22,6 +22,37 @@
         <p class="notice">Room Booker needs JavaScript. Please turn it on and reload the page.</p>
       </noscript>
 
+      <section class="booking-section" aria-labelledby="booking-heading">
+        <h2 id="booking-heading">Book a room</h2>
+        <form id="booking-form" novalidate>
+          <div class="form-field">
+            <label for="room">Room</label>
+            <select id="room" name="room" required>
+              <option value="">Choose a room</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="start">Start</label>
+            <input id="start" name="start" type="time" required>
+          </div>
+          <div class="form-field">
+            <label for="end">End</label>
+            <input id="end" name="end" type="time" required>
+          </div>
+          <div class="form-field">
+            <label for="title">Meeting title</label>
+            <input id="title" name="title" type="text" required>
+          </div>
+          <div class="form-field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" required>
+          </div>
+          <button type="submit">Book room</button>
+          <p id="booking-error" class="form-message error" role="alert"></p>
+          <p id="booking-success" class="form-message success" role="status"></p>
+        </form>
+      </section>
+
       <section aria-labelledby="day-heading">
         <p class="eyebrow">Today</p>
         <h2 id="day-heading"></h2>

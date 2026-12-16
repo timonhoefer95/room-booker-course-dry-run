@@ -4,18 +4,17 @@ Room Booker is a tiny web app for booking meeting rooms. It is the example
 product of the online course **"Agentic Product Development: From Idea to
 Shipped Feature"**.
 
-> **This is the starter.** It is the state of the product *before* the course
-> feature is built. The app shows three meeting rooms for today, and nothing can
-> be booked yet. In the course you take the feature "Book a meeting room" from
-> an idea to a deployed feature.
+The app shows three meeting rooms for today and lets employees book a room for
+a time slot. Bookings are kept in the current browser's local storage.
 
 ## What the app does today
 
 - Shows today's date.
 - Shows the three meeting rooms Atlas, Birch and Comet with their seats.
-- Shows `No bookings yet` for every room.
-
-There is no booking form and no booking logic yet.
+- Lets employees book a room with a meeting title, their name, and a start and
+  end time.
+- Shows bookings in start-time order and keeps them after the page is reloaded.
+- Shows `No bookings yet` for rooms without bookings.
 
 ## Run the app
 
@@ -48,6 +47,7 @@ The tests run in Node.js and do not need a browser.
 │   ├── app.js            User interface only (reads and changes the page)
 │   ├── booking.js        Business rules only (pure functions)
 │   ├── rooms.js          The fixed list of rooms
+│   ├── storage.js        Browser local storage for bookings
 │   └── favicon.svg       The browser tab icon
 ├── tests/                Automated tests (node:test)
 ├── scripts/serve.mjs     Small local web server for `npm start`
